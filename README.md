@@ -29,10 +29,14 @@ On the Intel Mac, publish its matching build with:
 /path/to/publish-mac-release.sh SingWS-0.3.13.0-intel.dmg
 ```
 
-The first upload creates release `v0.3.13.0`. The second upload adds the other
-architecture to the same release. Each upload stores both the original
-versioned name and a stable alias used by the website. Older releases and
-their files remain available.
+The first upload creates draft release `v0.3.13.0`. The second upload adds the
+other architecture to that release. Once both Mac versions are present, the
+publisher automatically makes the release public and marks it as Latest. This
+prevents either website download link from breaking while the other Mac build
+is still being prepared.
+
+Each upload stores both the original versioned name and a stable alias used by
+the website. Older releases and their files remain available.
 
 Do not mark a normal release as a GitHub prerelease, because GitHub's
 `releases/latest` link ignores prereleases.

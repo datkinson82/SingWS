@@ -81,18 +81,34 @@ if gh release view "$TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
     gh release upload "$TAG" "${UPLOAD_FILES[@]}" \
         --repo "$REPOSITORY" \
         --clobber
-    gh release edit "$TAG" --repo "$REPOSITORY" --latest
 else
-    echo "Creating release $TAG..."
+    echo "Creating draft release $TAG..."
     gh release create "$TAG" "${UPLOAD_FILES[@]}" \
         --repo "$REPOSITORY" \
         --title "SingWS ${VERSION}" \
         --notes "SingWS ${VERSION} for macOS." \
-        --latest
+        --draft
 fi
 
 echo
-echo "Published SingWS ${VERSION}."
+ASSET_NAMES="$(gh release view "$TAG" \
+    --repo "$REPOSITORY" \
+    --json assets \
+    --jq '.assets[].name')"
+
+if grep -qx "SingWS-arm64.dmg" <<<"$ASSET_NAMES" &&
+   grep -qx "SingWS-intel.dmg" <<<"$ASSET_NAMES"; then
+    gh release edit "$TAG" \
+        --repo "$REPOSITORY" \
+        --draft=false \
+        --latest
+    echo "Published SingWS ${VERSION} as the latest release."
+else
+    echo "Uploaded this build to draft release $TAG."
+    echo "The release will become public automatically after the other Mac build is uploaded."
+fi
+
+echo
 echo "Permanent Apple Silicon link:"
 echo "  https://github.com/${REPOSITORY}/releases/latest/download/SingWS-arm64.dmg"
 echo "Permanent Intel link:"
