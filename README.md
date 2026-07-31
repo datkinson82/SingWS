@@ -4,9 +4,9 @@ GitHub Releases stores every published SingWS version. The website can use
 permanent URLs that always download the matching DMG from the newest release:
 
 - Apple Silicon:
-  `https://github.com/datkinson82/SingWS/releases/latest/download/SingWS-arm64.dmg`
+  `https://singws.com/download-mac.php?arch=arm64`
 - Intel:
-  `https://github.com/datkinson82/SingWS/releases/latest/download/SingWS-intel.dmg`
+  `https://singws.com/download-mac.php?arch=intel`
 
 ## Publish a new Mac build
 
@@ -35,8 +35,9 @@ publisher automatically makes the release public and marks it as Latest. This
 prevents either website download link from breaking while the other Mac build
 is still being prepared.
 
-Each upload stores both the original versioned name and a stable alias used by
-the website. Older releases and their files remain available.
+Each release stores only the two versioned DMGs. The singws.com download
+redirect finds the matching versioned asset in GitHub's latest release, so no
+duplicate aliases are needed. Older releases and their files remain available.
 
 Do not mark a normal release as a GitHub prerelease, because GitHub's
 `releases/latest` link ignores prereleases.
